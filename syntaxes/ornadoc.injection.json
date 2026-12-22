@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "scopeName": "ornadoc.injection",
+  "injectionSelector": "L:text.ornadoc -markup.fenced_code -markup.inline.raw -markup.raw -meta.embedded",
+  "patterns": [
+    { "include": "#block-open" },
+    { "include": "#block-close" },
+    { "include": "#inline-element" },
+    { "include": "#variable" },
+    { "include": "#math-inline" }
+  ],
+  "repository": {
+    "block-open": {
+      "match": "^\\s*(:{3,})\\s*([A-Za-z][\\w-]*)(.*)$",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.ornadoc" },
+        "2": { "name": "entity.name.tag.block.ornadoc" },
+        "3": { "patterns": [{ "include": "#attributes" }] }
+      }
+    },
+    "block-close": {
+      "match": "^\\s*(:{3,})\\s*$",
+      "captures": { "1": { "name": "punctuation.definition.tag.ornadoc" } }
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "match": "([\\w-]+)\\s*([:=])\\s*(\"[^\"]*\"|'[^']*'|[^\\s;]+;?)",
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.ornadoc" },
+            "2": { "name": "punctuation.separator.key-value.ornadoc" },
+            "3": { "name": "string.unquoted.attribute-value.ornadoc" }
+          }
+        },
+        { "match": "\"[^\"]*\"", "name": "string.quoted.double.ornadoc" },
+        { "match": "[\\w-]+", "name": "keyword.other.argument.ornadoc" }
+      ]
+    },
+    "inline-element": {
+      "match": "(:)([a-z][a-z0-9-]*)(\\[)([^\\]\\n]*)(\\])(?:(\\{)([^}\\n]*)(\\}))?",
+      "captures": {
+        "1": { "name": "punctuation.definition.tag.ornadoc" },
+        "2": { "name": "entity.name.tag.inline.ornadoc" },
+        "3": { "name": "punctuation.definition.tag.ornadoc" },
+        "4": { "name": "string.other.label.ornadoc" },
+        "5": { "name": "punctuation.definition.tag.ornadoc" },
+        "6": { "name": "punctuation.definition.attributes.ornadoc" },
+        "7": { "patterns": [{ "include": "#attributes" }] },
+        "8": { "name": "punctuation.definition.attributes.ornadoc" }
+      }
+    },
+    "variable": {
+      "match": "\\{\\{\\s*[A-Za-z][\\w-]*\\s*\\}\\}",
+      "name": "variable.other.ornadoc"
+    },
+    "math-inline": {
+      "match": "(\\$\\$[^$\\n]+\\$\\$)|(?<![\\w$])\\$[^\\s$](?:[^$\\n]*[^\\s$\\\\])?\\$(?!\\d)",
+      "name": "markup.math.inline.ornadoc"
+    }
+  }
+}

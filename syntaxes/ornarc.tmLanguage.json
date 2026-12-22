@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Ornadoc config",
+  "scopeName": "source.ornarc",
+  "patterns": [
+    { "match": "^\\s*#.*$", "name": "comment.line.number-sign.ornarc" },
+    {
+      "match": "^\\s*(--[\\w-]+)\\s*(:)",
+      "captures": { "1": { "name": "variable.other.css.ornarc" }, "2": { "name": "punctuation.separator.key-value.ornarc" } }
+    },
+    {
+      "match": "^\\s*([\\w-]+)\\s*(:)",
+      "captures": { "1": { "name": "entity.name.tag.ornarc" }, "2": { "name": "punctuation.separator.key-value.ornarc" } }
+    },
+    { "match": "\\{\\{\\s*[\\w-]+\\s*\\}\\}|\\{(title|page|pages)\\}", "name": "variable.parameter.ornarc" },
+    { "match": "#[0-9A-Fa-f]{3,8}\\b", "name": "constant.other.color.ornarc" },
+    { "match": "\"[^\"]*\"", "name": "string.quoted.double.ornarc" }
+  ]
+}

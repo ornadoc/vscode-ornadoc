@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Ornadoc",
+  "scopeName": "text.ornadoc",
+  "patterns": [
+    { "include": "#frontmatter" },
+    { "include": "#fence-openapi" },
+    { "include": "#fence-math" },
+    { "include": "#fence-data" },
+    { "include": "text.html.markdown" }
+  ],
+  "repository": {
+    "frontmatter": {
+      "begin": "\\A---\\s*$",
+      "end": "^---\\s*$",
+      "beginCaptures": { "0": { "name": "punctuation.definition.frontmatter.ornadoc" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.frontmatter.ornadoc" } },
+      "contentName": "meta.embedded.block.frontmatter",
+      "patterns": [{ "include": "source.yaml" }]
+    },
+    "fence-openapi": {
+      "begin": "^(\\s*)(`{3,}|~{3,})\\s*(openapi)\\b(.*)$",
+      "end": "^\\1\\2\\s*$",
+      "beginCaptures": {
+        "2": { "name": "punctuation.definition.markdown" },
+        "3": { "name": "fenced_code.block.language.ornadoc" },
+        "4": { "patterns": [{ "include": "ornadoc.injection#attributes" }] }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.markdown" } },
+      "contentName": "meta.embedded.block.yaml",
+      "name": "markup.fenced_code.block.ornadoc",
+      "patterns": [{ "include": "source.yaml" }]
+    },
+    "fence-math": {
+      "begin": "^(\\s*)(`{3,}|~{3,})\\s*(math)\\b(.*)$",
+      "end": "^\\1\\2\\s*$",
+      "beginCaptures": {
+        "2": { "name": "punctuation.definition.markdown" },
+        "3": { "name": "fenced_code.block.language.ornadoc" }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.markdown" } },
+      "contentName": "meta.embedded.block.latex",
+      "name": "markup.fenced_code.block.ornadoc",
+      "patterns": [{ "include": "text.tex.latex" }]
+    },
+    "fence-data": {
+      "begin": "^(\\s*)(`{3,}|~{3,})\\s*(csv|excel|mermaid)\\b(.*)$",
+      "end": "^\\1\\2\\s*$",
+      "beginCaptures": {
+        "2": { "name": "punctuation.definition.markdown" },
+        "3": { "name": "fenced_code.block.language.ornadoc" },
+        "4": { "patterns": [{ "include": "ornadoc.injection#attributes" }] }
+      },
+      "endCaptures": { "0": { "name": "punctuation.definition.markdown" } },
+      "name": "markup.fenced_code.block.ornadoc",
+      "contentName": "markup.raw.block.ornadoc"
+    }
+  }
+}

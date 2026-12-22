@@ -1,0 +1,227 @@
+{
+  "name": "ornadoc",
+  "displayName": "Ornadoc",
+  "description": "Ornadoc documents (.orna): syntax highlighting, suggestions as you type, live preview, errors as you type, export to HTML and PDF. Also .ornarc shared settings.",
+  "version": "0.1.0",
+  "publisher": "ornadoc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ornadoc/vscode-ornadoc"
+  },
+  "homepage": "https://ornadoc.com",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "In Restricted Mode the orna binary always comes from your user settings.",
+      "restrictedConfigurations": [
+        "ornadoc.path"
+      ]
+    }
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "ornadoc",
+    "markdown",
+    "documents",
+    "pdf",
+    "charts"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onWebviewPanel:ornadocPreview"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ornadoc",
+        "aliases": [
+          "Ornadoc",
+          "ornadoc"
+        ],
+        "extensions": [
+          ".orna",
+          ".ornadoc"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "ornarc",
+        "aliases": [
+          "Ornadoc config",
+          "ornarc"
+        ],
+        "filenames": [
+          ".ornarc"
+        ],
+        "extensions": [
+          ".ornarc"
+        ],
+        "configuration": "./ornarc-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ornadoc",
+        "scopeName": "text.ornadoc",
+        "path": "./syntaxes/ornadoc.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.yaml": "yaml",
+          "meta.embedded.block.frontmatter": "yaml",
+          "meta.embedded.block.latex": "latex"
+        }
+      },
+      {
+        "scopeName": "ornadoc.injection",
+        "path": "./syntaxes/ornadoc.injection.json",
+        "injectTo": [
+          "text.ornadoc"
+        ]
+      },
+      {
+        "language": "ornarc",
+        "scopeName": "source.ornarc",
+        "path": "./syntaxes/ornarc.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "ornadoc",
+        "path": "./snippets/ornadoc.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ornadoc.showText",
+        "title": "Text Only",
+        "category": "Ornadoc",
+        "icon": "$(file-text)"
+      },
+      {
+        "command": "ornadoc.previewToSide",
+        "title": "Text and Preview Side by Side",
+        "category": "Ornadoc",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "ornadoc.preview",
+        "title": "Preview Only",
+        "category": "Ornadoc",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "ornadoc.exportHtml",
+        "title": "Export to HTML",
+        "category": "Ornadoc"
+      },
+      {
+        "command": "ornadoc.exportPdf",
+        "title": "Export to PDF",
+        "category": "Ornadoc"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "ornadoc.view",
+        "label": "Ornadoc View",
+        "icon": {
+          "light": "images/orna.svg",
+          "dark": "images/orna.svg"
+        }
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "submenu": "ornadoc.view",
+          "when": "editorLangId =~ /^(ornadoc|markdown)$/ || activeWebviewPanelId == 'ornadocPreview'",
+          "group": "navigation"
+        }
+      ],
+      "ornadoc.view": [
+        {
+          "command": "ornadoc.showText",
+          "group": "1_view@1"
+        },
+        {
+          "command": "ornadoc.previewToSide",
+          "group": "1_view@2"
+        },
+        {
+          "command": "ornadoc.preview",
+          "group": "1_view@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ornadoc.showText",
+          "when": "editorLangId =~ /^(ornadoc|markdown)$/ || activeWebviewPanelId == 'ornadocPreview'"
+        },
+        {
+          "command": "ornadoc.preview",
+          "when": "editorLangId =~ /^(ornadoc|markdown)$/ || activeWebviewPanelId == 'ornadocPreview'"
+        },
+        {
+          "command": "ornadoc.previewToSide",
+          "when": "editorLangId =~ /^(ornadoc|markdown)$/ || activeWebviewPanelId == 'ornadocPreview'"
+        },
+        {
+          "command": "ornadoc.exportHtml",
+          "when": "editorLangId == ornadoc"
+        },
+        {
+          "command": "ornadoc.exportPdf",
+          "when": "editorLangId == ornadoc"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "ornadoc.preview",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorLangId == ornadoc"
+      },
+      {
+        "command": "ornadoc.previewToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == ornadoc"
+      }
+    ],
+    "configuration": {
+      "title": "Ornadoc",
+      "properties": {
+        "ornadoc.path": {
+          "type": "string",
+          "default": "orna",
+          "description": "Path to the orna binary (install: go install github.com/ornadoc/ornadoc/cmd/orna@latest). An absolute path, or a name looked up in PATH (folders inside the workspace are skipped). User settings only: a workspace cannot choose the program the extension runs.",
+          "scope": "machine"
+        },
+        "ornadoc.validate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Ornadoc errors in the editor as you type."
+        },
+        "ornadoc.delay": {
+          "type": "number",
+          "default": 300,
+          "description": "Milliseconds to wait after typing before re-rendering the preview and errors."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  }
+}

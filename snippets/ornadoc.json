@@ -1,0 +1,368 @@
+{
+  "Front matter": {
+    "prefix": "front",
+    "body": [
+      "---",
+      "title: ${1:Title}",
+      "theme:",
+      "  name: ${2|light,dark,auto,sepia,ocean|}",
+      "---",
+      "",
+      "$0"
+    ],
+    "description": "Page settings"
+  },
+  "Report front matter": {
+    "prefix": "report",
+    "body": [
+      "---",
+      "title: ${1:Report}",
+      "pdf:",
+      "  size: ${2|A4,letter,A4 landscape|}",
+      "  header: {title}",
+      "  footer-right: Page {page} of {pages}",
+      "---",
+      "",
+      "::: cover background:\"linear-gradient(135deg, #4f46e5, #9333ea)\" color:white",
+      "# ${1:Report}",
+      ":::",
+      "",
+      "::: toc",
+      "",
+      "$0"
+    ],
+    "description": "Report with cover, header, footer and contents"
+  },
+  "Box": {
+    "prefix": "box",
+    "body": [
+      "::: box ${1|note,info,tip,success,warning,danger|} title:\"${2:Title}\"",
+      "$0",
+      ":::"
+    ],
+    "description": "Callout box"
+  },
+  "Card": {
+    "prefix": "card",
+    "body": [
+      "::: card title:\"${1:Title}\" background-color:${2:#eef2ff}",
+      "$0",
+      ":::"
+    ],
+    "description": "Card"
+  },
+  "Grid of cards": {
+    "prefix": "grid",
+    "body": [
+      "::: grid ${1:3}",
+      "::: card title:\"${2:One}\"",
+      "$3",
+      ":::",
+      "::: card title:\"${4:Two}\"",
+      "$5",
+      ":::",
+      "::: card title:\"${6:Three}\"",
+      "$0",
+      ":::",
+      ":::"
+    ],
+    "description": "Cards in columns"
+  },
+  "Section": {
+    "prefix": "section",
+    "body": [
+      "::: section background:\"${1:linear-gradient(135deg, #4f46e5, #9333ea)}\" color:${2:white}",
+      "$0",
+      ":::"
+    ],
+    "description": "Band with its own background"
+  },
+  "Container": {
+    "prefix": "container",
+    "body": [
+      "::: container",
+      "$0",
+      ":::"
+    ],
+    "description": "Centered column with a max width that grows with the screen"
+  },
+  "Center": {
+    "prefix": "center",
+    "body": [
+      "::: center",
+      "$0",
+      ":::"
+    ],
+    "description": "Centered content, e.g. a title slide"
+  },
+  "Button": {
+    "prefix": "button",
+    "body": [
+      "::: button href:${1:https://example.com}",
+      "${2:Get started}",
+      ":::"
+    ],
+    "description": "Link button"
+  },
+  "Chart": {
+    "prefix": "chart",
+    "body": [
+      "::: chart ${1|bar,line,area,pie,donut,scatter|} title:\"${2:Title}\"",
+      "labels: ${3:Q1, Q2, Q3}",
+      "${4:Series}: ${5:10, 20, 30}",
+      ":::"
+    ],
+    "description": "Chart"
+  },
+  "Figure": {
+    "prefix": "figure",
+    "body": [
+      "::: figure src:${1:image.png} caption:\"${2:Caption}\" width:${3:60%}"
+    ],
+    "description": "Image with caption"
+  },
+  "Details": {
+    "prefix": "details",
+    "body": [
+      "::: details title:\"${1:More}\"",
+      "$0",
+      ":::"
+    ],
+    "description": "Collapsible section"
+  },
+  "Tabs": {
+    "prefix": "tabs",
+    "body": [
+      "::: tabs",
+      "::: tab title:\"${1:First}\"",
+      "$2",
+      ":::",
+      "::: tab title:\"${3:Second}\"",
+      "$0",
+      ":::",
+      ":::"
+    ],
+    "description": "Tabs"
+  },
+  "Steps": {
+    "prefix": "steps",
+    "body": [
+      "::: steps",
+      "1. **${1:Install}** - ${2:...}",
+      "2. **${3:Write}** - ${4:...}",
+      "3. **${5:Ship}** - ${0:...}",
+      ":::"
+    ],
+    "description": "Numbered steps"
+  },
+  "Timeline": {
+    "prefix": "timeline",
+    "body": [
+      "::: timeline",
+      "- **${1:2025}** - ${2:...}",
+      "- **${3:2026}** - ${0:...}",
+      ":::"
+    ],
+    "description": "Timeline"
+  },
+  "Include": {
+    "prefix": "include",
+    "body": [
+      "::: include file:${1:_part.orna}"
+    ],
+    "description": "Include another file"
+  },
+  "Pages": {
+    "prefix": "pages",
+    "body": [
+      "::: pages ${1:3} per-page:${2:10} sort:${3|desc,asc|}"
+    ],
+    "description": "Linked cards for every page in this folder"
+  },
+  "Contents": {
+    "prefix": "toc",
+    "body": [
+      "::: toc depth:${1:3}"
+    ],
+    "description": "Table of contents"
+  },
+  "Cover": {
+    "prefix": "cover",
+    "body": [
+      "::: cover background:\"${1:linear-gradient(135deg, #4f46e5, #9333ea)}\" color:white",
+      "# ${2:Title}",
+      "$0",
+      ":::"
+    ],
+    "description": "Cover page"
+  },
+  "Page break": {
+    "prefix": "pagebreak",
+    "body": [
+      "::: pagebreak"
+    ],
+    "description": "Page break in PDFs, new slide in decks"
+  },
+  "Theme toggle": {
+    "prefix": "theme-toggle",
+    "body": [
+      "::: theme-toggle"
+    ],
+    "description": "Light/dark mode button"
+  },
+  "Chart with target": {
+    "prefix": "chart-target",
+    "body": [
+      "::: chart bar title:\"${1:Income}\" lines:\"${2:Target}: ${3:5000}\" stats:${4|average,median,min,max|}",
+      "labels: ${5:Jan, Feb, Mar}",
+      "${6:Income}: ${7:3200, 5600, 4800}",
+      ":::"
+    ],
+    "description": "Bar chart with a target line and an average"
+  },
+  "Animated chart": {
+    "prefix": "chart-animated",
+    "body": [
+      "::: chart ${1|line,bar,area,pie,donut,scatter|} animate:draw animate-duration:${2:3s} title:\"${3:Title}\"",
+      "labels: ${4:Jan, Feb, Mar, Apr}",
+      "${5:Series}: ${6:10, 20, 15, 30}",
+      ":::"
+    ],
+    "description": "Chart that reveals its data point by point"
+  },
+  "Animate": {
+    "prefix": "animate",
+    "body": [
+      "animate:${1|fade,zoom,pop,blur,drop,expand,unfold,slide-up,slide-down,slide-left,slide-right,wipe-right,wipe-left,wipe-up,wipe-down,flip,rotate,roll,swing,skew,bounce,pulse,heartbeat,float,flash,shake,wobble,tada,jello,spin|} animate-duration:${2:1s}"
+    ],
+    "description": "Animation properties for any block"
+  },
+  "Cards one after another": {
+    "prefix": "cards-animated",
+    "body": [
+      "::: grid 3",
+      "::: card title:\"${1:First}\" animate:${2|slide-up,fade,zoom,pop,flip|}",
+      "$3",
+      ":::",
+      "::: card title:\"${4:Second}\" animate:$2 animate-delay:.4s",
+      "$5",
+      ":::",
+      "::: card title:\"${6:Third}\" animate:$2 animate-delay:.8s",
+      "$7",
+      ":::",
+      ":::"
+    ],
+    "description": "Grid of cards that animate in turn"
+  },
+  "Search": {
+    "prefix": "search",
+    "body": [
+      "::: search placeholder:\"${1:Search...}\""
+    ],
+    "description": "Site search box"
+  },
+  "CSV table": {
+    "prefix": "csv",
+    "body": [
+      "```csv title:\"${1:Title}\"",
+      "${2:Name,Value}",
+      "${0:Alice,10}",
+      "```"
+    ],
+    "description": "Sortable, searchable table"
+  },
+  "Excel table": {
+    "prefix": "excel",
+    "body": [
+      "```excel src:${1:data.xlsx} sheet:${2:Sheet1}",
+      "```"
+    ],
+    "description": "Table from an Excel workbook"
+  },
+  "Mermaid diagram": {
+    "prefix": "mermaid",
+    "body": [
+      "```mermaid",
+      "flowchart LR",
+      "  ${1:A} --> ${2:B}",
+      "```"
+    ],
+    "description": "Diagram"
+  },
+  "Math": {
+    "prefix": "math",
+    "body": [
+      "```math",
+      "${1:\\\\int_0^1 x^2\\\\,dx = \\\\frac{1}{3}}",
+      "```"
+    ],
+    "description": "Display formula"
+  },
+  "OpenAPI": {
+    "prefix": "openapi",
+    "body": [
+      "```openapi",
+      "openapi: 3.0.3",
+      "info: {title: ${1:My API}, version: 1.0.0}",
+      "paths:",
+      "  /${2:items}:",
+      "    get:",
+      "      summary: ${3:List items}",
+      "      responses:",
+      "        \"200\": {description: OK}",
+      "```"
+    ],
+    "description": "API reference"
+  },
+  "Badge": {
+    "prefix": "badge",
+    "body": [
+      ":badge[${1:New}]{${2|info,success,warning,danger,neutral|}}"
+    ],
+    "description": "Inline badge"
+  },
+  "Keyboard key": {
+    "prefix": "kbd",
+    "body": [
+      ":kbd[${1:Ctrl+C}]"
+    ],
+    "description": "Keyboard key"
+  },
+  "Highlight": {
+    "prefix": "mark",
+    "body": [
+      ":mark[${1:text}]"
+    ],
+    "description": "Highlighted text"
+  },
+  "Styled text": {
+    "prefix": "span",
+    "body": [
+      ":span[${1:text}]{color:${2:#dc2626}}"
+    ],
+    "description": "Styled words"
+  },
+  "Slide separator": {
+    "prefix": "slide",
+    "body": [
+      "",
+      "---",
+      "",
+      "## ${1:Slide title}",
+      "",
+      "$0"
+    ],
+    "description": "New slide (layout: slides)"
+  },
+  "Site menu": {
+    "prefix": "nav",
+    "body": [
+      "::: nav",
+      "- **[${1:Site}](/)**",
+      "- [${2:Docs}](/docs/index.orna)",
+      "- [${3:About}](/about.orna)",
+      ":::"
+    ],
+    "description": "Site menu that highlights the current page"
+  }
+}
