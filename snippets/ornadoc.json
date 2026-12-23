@@ -220,6 +220,16 @@
     ],
     "description": "Bar chart with a target line and an average"
   },
+  "Chart with legend": {
+    "prefix": "chart-legend",
+    "body": [
+      "::: chart ${1|bar,line,area,pie,donut|} title:\"${2:Why customers leave}\" legend:bottom",
+      "${3:Too expensive for a small team}: ${4:42}",
+      "${5:Missing an integration they need}: ${6:31}",
+      ":::"
+    ],
+    "description": "Chart with long labels listed in full under it"
+  },
   "Animated chart": {
     "prefix": "chart-animated",
     "body": [

@@ -45,7 +45,7 @@ The logo is also on the preview tab, so you can switch back from there. The prev
   - front matter keys and their values
 - **Highlighting** for `:::` blocks and their attributes, inline elements (`:badge[New]{success}`), `{{variables}}`, `$math$`, front matter, and YAML in ```` ```openapi ```` blocks. Everything Markdown is highlighted as Markdown.
 - **Export** from the command palette: `Ornadoc: Export to HTML` and `Ornadoc: Export to PDF`. PDF export needs Chrome or Chromium.
-- **Snippets** for every block: type `box`, `card`, `grid`, `container`, `chart`, `tabs`, `csv`, `mermaid`, `openapi`, `report` and more. `animate`, `chart-animated` and `cards-animated` add animations.
+- **Snippets** for every block: type `box`, `card`, `grid`, `container`, `chart`, `tabs`, `csv`, `mermaid`, `openapi`, `report` and more. `chart-legend` lists long chart labels under the chart. `animate`, `chart-animated` and `cards-animated` add animations.
 - **`.ornarc` files** (shared settings) are highlighted, get the same key and value suggestions as front matter, and `#` comments toggle with `Ctrl+/`.
 
 ## Settings

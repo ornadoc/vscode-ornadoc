@@ -3,7 +3,7 @@
   "displayName": "Ornadoc",
   "description": "Ornadoc documents (.orna): syntax highlighting, suggestions as you type, live preview, errors as you type, export to HTML and PDF. Also .ornarc shared settings.",
   "version": "0.1.0",
-  "publisher": "ornadoc",
+  "publisher": "Ornadoc",
   "license": "MIT",
   "repository": {
     "type": "git",

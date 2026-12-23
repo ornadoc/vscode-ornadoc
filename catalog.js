@@ -23,7 +23,7 @@ const themeKeys = {
 };
 /** Keys under pdf:. */
 const pdfKeys = {
-  size: { doc: 'Paper size (default A4)', values: pageSizes },
+  size: { doc: 'Paper size (default A4). In a slide deck: the slide size (default 1280x720px), e.g. "1080px 1350px" for a LinkedIn carousel', values: [...pageSizes, '1080px 1350px', '1080px 1080px'] },
   margin: { doc: 'Page margins (default 16mm 18mm)', values: ['16mm 18mm', '20mm'] },
   header: { doc: 'Header, centered. {title} {page} {pages} {{var}}', values: ['{title}'] },
   'header-left': { doc: 'Header, left', values: ['{title}'] },
@@ -67,6 +67,7 @@ const frontMatter = {
 const colorProps = ['background', 'background-color', 'color', 'border-color'];
 const properties = ['background', 'background-color', 'background-image', 'background-size', 'background-position',
   'background-repeat', 'color', 'opacity', 'width', 'max-width', 'min-width', 'height', 'min-height', 'padding', 'margin',
+  'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
   'gap', 'border', 'border-color', 'border-width', 'border-style', 'border-radius', 'border-top', 'border-right',
   'border-bottom', 'border-left', 'box-shadow', 'text-align', 'font-family', 'font-size', 'font-weight', 'font-style',
   'line-height', 'letter-spacing', 'text-transform', 'text-decoration', 'animate', 'animate-duration', 'animate-delay', 'animate-repeat'];
@@ -100,7 +101,7 @@ const blocks = {
     snippet: 'figure src:"${1:image.png}" caption:"${2:Caption}"' },
   chart: { doc: 'A bar, line, area, pie, donut or scatter chart. animate:draw reveals the data point by point', words: ['bar', 'line', 'area', 'pie', 'donut', 'scatter', 'stacked'],
     options: { title: [], colors: [], src: [], lines: [], stats: ['average', 'median', 'min', 'max'],
-      'line-color': [], 'label-color': [], 'label-position': ['left', 'center', 'right'] },
+      'line-color': [], 'label-color': [], 'label-position': ['left', 'center', 'right'], legend: ['bottom'] },
     snippet: 'chart ${1|bar,line,area,pie,donut,scatter|} title:"${2:Title}"\nlabels: ${3:Q1, Q2, Q3}\n${4:Sales}: ${5:10, 20, 30}\n:::' },
   details: { doc: 'A section readers can open and close', words: ['open'], options: { title: [] } },
   tabs: { doc: 'Tabs: put tab blocks inside', snippet: 'tabs\n::: tab title:"${1:First}"\n$0\n:::\n:::' },

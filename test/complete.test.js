@@ -42,7 +42,8 @@ test('blocks, their words, options and properties', () => {
   has(box, 'warning', 'title', 'background-color', 'border-radius');
   lacks(box, 'href', 'src');
   lacks(at('::: box title:"x" '), 'title');
-  has(at('::: chart '), 'bar', 'pie', 'stacked', 'colors', 'src');
+  has(at('::: chart '), 'bar', 'pie', 'stacked', 'colors', 'src', 'legend');
+  has(at('::: chart bar legend:'), 'bottom');
   has(at('::: figure align:'), 'center', 'left', 'right');
   has(at('::: button '), 'href');
   assert.deepStrictEqual(at(':::'), [], 'closing line');
