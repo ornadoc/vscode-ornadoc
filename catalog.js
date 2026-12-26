@@ -60,6 +60,9 @@ const frontMatter = {
     icon: { doc: 'Emoji above the title: a name like rocket, or an emoji' },
     description: { doc: 'Text under the title (default: seo: description)' } } },
   plugins: { doc: 'Settings for installed plugins, one group per plugin', group: {} },
+  lint: { doc: 'Whether orna check and orna build warn or fail', group: {
+    'broken-links': { doc: 'Links to pages that do not exist or are drafts', values: ['warn', 'error'] },
+    'broken-anchors': { doc: 'Links to a #heading or id that does not exist', values: ['warn', 'error'] } } },
   website: { doc: 'Defaults for every page: name, favicon, description, keywords, author, image, lang, robots', group: websiteKeys },
 };
 
