@@ -4,16 +4,16 @@ const cat = require('./catalog');
 
 const item = (label, kind, detail, insert) => ({ label, kind, detail: detail || '', insert: insert || label });
 
-/** Variable names (under vars:) and CSS variables (--name under theme:) a .ornarc or front matter sets. */
+/** Variable names (under vars: and calc:) and CSS variables (--name under theme:) a .ornarc or front matter sets. */
 function configVars(text) {
   const out = [];
   let group = '';
   for (const line of text.split('\n')) {
     const m = /^(\s*)([\w-]+)\s*:\s*(.*)$/.exec(line);
     if (!m || /^\s*#/.test(line)) continue;
-    if (!m[1]) { group = m[3] ? '' : m[2]; continue; }
+    if (!m[1]) { group = m[3].replace(/^#(\s.*)?$/, '') ? '' : m[2]; continue; }
     const name = m[2];
-    if ((group === 'vars' || (group === 'theme' && name.startsWith('--'))) && !out.includes(name)) out.push(name);
+    if ((group === 'vars' || group === 'calc' || (group === 'theme' && name.startsWith('--'))) && !out.includes(name)) out.push(name);
   }
   return out;
 }
@@ -31,7 +31,7 @@ function groupOf(lines, line, start) {
     const l = lines[i];
     if (!l.trim() || /^\s/.test(l)) continue;
     if (/^#/.test(l)) continue;
-    const m = /^([\w-]+)\s*:\s*$/.exec(l);
+    const m = /^([\w-]+)\s*:\s*(#(\s.*)?)?$/.exec(l);
     return m ? m[1] : null;
   }
   return null;
@@ -49,6 +49,7 @@ function frontMatterAt(lines, line, cur, cssVars, start) {
   if (kv) {
     const key = keys[kv[1]];
     if (!key || key.group) return null;
+    if (/(^|\s)#\s/.test(kv[2])) return null; // in a comment after the value
     return { word: kv[2], items: valuesFor(key.values, key.color, cssVars) };
   }
   const word = /^\s*([\w-]*)$/.exec(cur);

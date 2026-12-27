@@ -80,7 +80,7 @@ test('.ornarc grammar scopes', { skip: !tm ? 'needs npm install' : false }, asyn
   const grammar = await registry.loadGrammar('source.ornarc');
   const scopes = {};
   let state = tm.INITIAL;
-  ['# brand colors', 'accent: #be185d', '--brand: #0f766e', 'footer: {{company}} - {page}'].forEach((line, i) => {
+  ['# brand colors', 'accent: #be185d', '--brand: #0f766e', 'footer: {{company}} - {page}', 'accent: #be185d # brand', 'title: "A # B" # quoted', 'title: Issue #42'].forEach((line, i) => {
     const r = grammar.tokenizeLine(line, state);
     r.tokens.forEach((t) => { scopes[`${i}:${line.slice(t.startIndex, t.endIndex).trim()}`] = t.scopes.join(' '); });
     state = r.ruleStack;
@@ -92,4 +92,9 @@ test('.ornarc grammar scopes', { skip: !tm ? 'needs npm install' : false }, asyn
   has('2:--brand', 'variable.other.css');
   has('3:{{company}}', 'variable.parameter');
   has('3:{page}', 'variable.parameter');
+  has('4:#be185d', 'constant.other.color');
+  has('4:# brand', 'comment.line');
+  has('5:"A # B"', 'string.quoted');
+  has('5:# quoted', 'comment.line');
+  assert.ok(!Object.keys(scopes).some((k) => k.startsWith('6:') && scopes[k].includes('comment')), 'Issue #42 is not a comment');
 });

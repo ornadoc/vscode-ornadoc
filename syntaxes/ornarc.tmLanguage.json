@@ -14,6 +14,8 @@
     },
     { "match": "\\{\\{\\s*[\\w-]+\\s*\\}\\}|\\{(title|page|pages)\\}", "name": "variable.parameter.ornarc" },
     { "match": "#[0-9A-Fa-f]{3,8}\\b", "name": "constant.other.color.ornarc" },
-    { "match": "\"[^\"]*\"", "name": "string.quoted.double.ornarc" }
+    { "match": "\"[^\"]*\"", "name": "string.quoted.double.ornarc" },
+    { "match": "(?<=:\\s)'[^']*'", "name": "string.quoted.single.ornarc" },
+    { "match": "(?<=[\\s:])#(\\s.*)?$", "name": "comment.line.number-sign.ornarc" }
   ]
 }

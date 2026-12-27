@@ -54,6 +54,8 @@ const frontMatter = {
   theme: { doc: 'The look: name, colors, fonts, background, --variables', group: themeKeys },
   pdf: { doc: 'PDF pages: size, margin, headers and footers', group: pdfKeys },
   vars: { doc: 'Your own values: {{name}} in the text', group: {} },
+  data: { doc: 'Your data files by name, for calc: and src:, e.g. deals: deals.csv', group: {} },
+  calc: { doc: 'Numbers worked out from data:, e.g. won: sum(deals.Value where Stage = Won) | $0,0. Then {{won}}', group: {} },
   seo: { doc: 'Search and link previews: description, keywords, author, image, url, lang, robots', group: seoKeys },
   card: { doc: 'This page\'s card in a ::: pages list: image, icon, description', group: {
     image: { doc: 'Picture on top of the card, e.g. img/post.jpg' },
@@ -87,6 +89,7 @@ const themeVars = ['--accent', '--text', '--muted', '--page-bg', '--surface', '-
  * Blocks: doc, words (positional), options (name: values), void (no body and
  * no closing :::), and the snippet inserted after the name.
  */
+const aggregates = ['sum', 'count', 'average', 'median', 'min', 'max'];
 const blocks = {
   box: { doc: 'A callout', words: ['note', 'info', 'tip', 'success', 'warning', 'danger'], options: { title: [] },
     snippet: 'box ${1|note,info,tip,success,warning,danger|}\n$0\n:::' },
@@ -102,10 +105,10 @@ const blocks = {
   button: { doc: 'A link styled as a button', words: ['new-tab', 'secondary', 'small', 'medium', 'big'], options: { href: [] }, snippet: 'button href:"${1:https://}"\n${2:Open}\n:::' },
   figure: { doc: 'An image with a caption', void: true, options: { src: [], caption: [], alt: [], align: ['center', 'left', 'right'] },
     snippet: 'figure src:"${1:image.png}" caption:"${2:Caption}"' },
-  chart: { doc: 'A bar, line, area, pie, donut or scatter chart. animate:draw reveals the data point by point', words: ['bar', 'line', 'area', 'pie', 'donut', 'scatter', 'stacked'],
-    options: { title: [], colors: [], src: [], lines: [], stats: ['average', 'median', 'min', 'max'],
+  chart: { doc: 'A bar, line, area, pie, donut, scatter, waterfall, funnel or heatmap chart. animate:draw reveals the data point by point', words: ['bar', 'line', 'area', 'pie', 'donut', 'scatter', 'waterfall', 'funnel', 'heatmap', 'stacked', 'horizontal'],
+    options: { title: [], colors: [], src: [], columns: [], sheet: [], delimiter: [';', 'tab'], where: [], group: aggregates, format: ['$0,0', '$0.0a', '0.0%'], 'line-series': [], 'right-axis': [], 'right-format': ['0%'], total: [], lines: [], stats: ['average', 'median', 'min', 'max'],
       'line-color': [], 'label-color': [], 'label-position': ['left', 'center', 'right'], legend: ['bottom'] },
-    snippet: 'chart ${1|bar,line,area,pie,donut,scatter|} title:"${2:Title}"\nlabels: ${3:Q1, Q2, Q3}\n${4:Sales}: ${5:10, 20, 30}\n:::' },
+    snippet: 'chart ${1|bar,line,area,pie,donut,scatter,waterfall,funnel,heatmap|} title:"${2:Title}"\nlabels: ${3:Q1, Q2, Q3}\n${4:Sales}: ${5:10, 20, 30}\n:::' },
   details: { doc: 'A section readers can open and close', words: ['open'], options: { title: [] } },
   tabs: { doc: 'Tabs: put tab blocks inside', snippet: 'tabs\n::: tab title:"${1:First}"\n$0\n:::\n:::' },
   tab: { doc: 'One tab, inside tabs', options: { title: [] }, snippet: 'tab title:"${1:Title}"\n$0\n:::' },
@@ -127,10 +130,10 @@ const inlines = {
   icon: { doc: 'An emoji by name', snippet: 'icon[${1:rocket}]' },
 };
 
-const tableOptions = { title: [], search: ['false'], sort: ['false'] };
+const tableOptions = { title: [], search: ['false'], sort: ['false'], where: [], columns: [], group: aggregates, subtotal: [], total: [], format: ['$0,0', '0.0%'], highlight: [], sheet: [] };
 const fences = {
   csv: { doc: 'A sortable, searchable table', options: { ...tableOptions, delimiter: [';', 'tab'], src: [] } },
-  excel: { doc: 'A table from cells pasted from Excel, or an .xlsx file', options: { ...tableOptions, src: [], sheet: [] } },
+  excel: { doc: 'A table from cells pasted from Excel, or an .xlsx file', options: { ...tableOptions, src: [], delimiter: [] } },
   openapi: { doc: 'API docs from an OpenAPI spec', options: { title: [] } },
   mermaid: { doc: 'A diagram', options: { title: [] } },
   math: { doc: 'A displayed formula (LaTeX)', options: {} },

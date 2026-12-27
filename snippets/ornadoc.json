@@ -107,7 +107,7 @@
   "Chart": {
     "prefix": "chart",
     "body": [
-      "::: chart ${1|bar,line,area,pie,donut,scatter|} title:\"${2:Title}\"",
+      "::: chart ${1|bar,line,area,pie,donut,scatter,waterfall,funnel,heatmap|} title:\"${2:Title}\"",
       "labels: ${3:Q1, Q2, Q3}",
       "${4:Series}: ${5:10, 20, 30}",
       ":::"

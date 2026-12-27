@@ -35,6 +35,19 @@ test('.ornarc files get the same keys, and comments get nothing', () => {
   assert.deepStrictEqual(at('# a comment ', { config: true }), []);
 });
 
+test('formulas are variables, and data files are not', () => {
+  assert.deepStrictEqual(configVars('data:\n  deals: deals.csv\ncalc:\n  won: sum(deals.Value) | $0,0\n'), ['won']);
+  has(at('::: chart bar '), 'where', 'group', 'right-axis', 'horizontal');
+  has(at('```csv '), 'total', 'subtotal', 'highlight');
+});
+
+test('comments after a value or a group name', () => {
+  has(at('---\ntheme: # colors\n  '), 'name', 'accent');
+  assert.deepStrictEqual(at('---\ntheme:\n  name: dark # '), [], 'nothing inside a comment');
+  assert.deepStrictEqual(at('---\ntheme: # '), []);
+  assert.deepStrictEqual(configVars('vars: # mine\n  company: Acme # us\n'), ['company']);
+});
+
 test('blocks, their words, options and properties', () => {
   has(at('::: '), 'box', 'card', 'grid', 'chart', 'tabs', 'nav', 'include');
   has(at('::: ca'), 'card');
