@@ -44,7 +44,8 @@ const websiteKeys = {
 
 /**
  * Front matter and .ornarc keys at the top level. group: the keys allowed on the
- * indented lines below it ({} for vars:, which takes any name).
+ * indented lines below it ({} for vars:, which takes any name). list: the values
+ * that can be combined with commas.
  */
 const frontMatter = {
   title: { doc: 'Browser tab and PDF title, {title} in headers' },
@@ -65,6 +66,9 @@ const frontMatter = {
   lint: { doc: 'Whether orna check and orna build warn or fail', group: {
     'broken-links': { doc: 'Links to pages that do not exist or are drafts', values: ['warn', 'error'] },
     'broken-anchors': { doc: 'Links to a #heading or id that does not exist', values: ['warn', 'error'] } } },
+  build: { doc: 'How orna builds a website, in the .ornarc of its top folder', group: {
+    'incremental-build': { doc: 'Render only the pages that changed (default: true)', values: ['true', 'false'] },
+    'asset-hash': { doc: 'Add ?v= and a hash to the addresses of files: true for all, false, or a list such as images, fonts (default: true)', values: ['true', 'false', 'images', 'fonts', 'css', 'js'], list: ['images', 'fonts', 'css', 'js'] } } },
   website: { doc: 'Defaults for every page: name, favicon, description, keywords, author, image, lang, robots', group: websiteKeys },
 };
 

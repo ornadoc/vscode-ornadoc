@@ -50,6 +50,10 @@ function frontMatterAt(lines, line, cur, cssVars, start) {
     const key = keys[kv[1]];
     if (!key || key.group) return null;
     if (/(^|\s)#\s/.test(kv[2])) return null; // in a comment after the value
+    if (key.list && kv[2].includes(',')) { // the next one of "images, fonts"
+      const used = kv[2].split(',').map((v) => v.trim()), word = used.pop();
+      return { word, items: valuesFor(key.list.filter((v) => !used.includes(v))) };
+    }
     return { word: kv[2], items: valuesFor(key.values, key.color, cssVars) };
   }
   const word = /^\s*([\w-]*)$/.exec(cur);

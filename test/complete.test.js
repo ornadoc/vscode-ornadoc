@@ -35,6 +35,15 @@ test('.ornarc files get the same keys, and comments get nothing', () => {
   assert.deepStrictEqual(at('# a comment ', { config: true }), []);
 });
 
+test('build: settings, and lists of values', () => {
+  const build = (l) => at('build:\n' + l, { config: true });
+  assert.deepStrictEqual(build('  '), ['incremental-build', 'asset-hash']);
+  assert.deepStrictEqual(build('  asset-hash: '), ['true', 'false', 'images', 'fonts', 'css', 'js']);
+  assert.deepStrictEqual(build('  asset-hash: images, '), ['fonts', 'css', 'js'], 'what the list does not have yet');
+  const line = '  asset-hash: images, fo';
+  assert.strictEqual(completionsAt('build:\n' + line, 1, line.length, { config: true }).word, 'fo', 'replaces only the last one');
+});
+
 test('formulas are variables, and data files are not', () => {
   assert.deepStrictEqual(configVars('data:\n  deals: deals.csv\ncalc:\n  won: sum(deals.Value) | $0,0\n'), ['won']);
   has(at('::: chart bar '), 'where', 'group', 'right-axis', 'horizontal');
