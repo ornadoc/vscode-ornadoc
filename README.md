@@ -4,12 +4,13 @@ Write [Ornadoc](https://ornadoc.com) documents (`.orna`) in VS Code, with syntax
 
 ## Installation
 
-1. Install the `orna` CLI (Go 1.27+), which the extension runs for the preview, errors and export:
+1. Install the `orna` CLI, which the extension runs for the preview, errors and export. On macOS and Linux:
 
    ```sh
-   go install github.com/ornadoc/ornadoc/cmd/orna@latest
-   orna version    # check that it is on your PATH
+   curl -fsSL https://ornadoc.com/install.sh | sh
    ```
+
+   On Windows, in PowerShell: `irm https://ornadoc.com/install.ps1 | iex`. There are [other ways to install it](https://ornadoc.com/docs/getting-started/#install) too. Check it with `orna version`.
 
 2. Install the extension: search for **Ornadoc** in the Extensions view, or run:
 
