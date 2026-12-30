@@ -68,13 +68,14 @@ test('CSS variables from the front matter and the config are offered as values',
 
 test('inline elements and their words', () => {
   has(at('Status: :ba'), 'badge');
-  has(at('Press :'), 'badge', 'kbd', 'mark', 'span', 'icon');
+  has(at('Press :'), 'badge', 'kbd', 'mark', 'span', 'icon', 'fa', 'qr');
   has(at('Done :badge[ok]{'), 'success', 'warning', 'color');
   assert.deepStrictEqual(at('see http:'), [], 'no suggestions inside a URL');
 });
 
 test('fences and their options', () => {
-  has(at('```'), 'csv', 'excel', 'openapi', 'mermaid', 'math', 'js', 'go');
+  has(at('```'), 'csv', 'excel', 'openapi', 'mermaid', 'qr', 'math', 'js', 'go');
+  has(at('```qr '), 'title', 'width');
   has(at('```csv '), 'title', 'search', 'sort', 'delimiter', 'src');
   has(at('```excel '), 'sheet');
 });

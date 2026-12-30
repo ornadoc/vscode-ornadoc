@@ -128,6 +128,8 @@ const inlines = {
   mark: { doc: 'Highlighted text', snippet: 'mark[${1:text}]' },
   span: { doc: 'Styled text', snippet: 'span[${1:text}]{${2:color:var(--accent)}}' },
   icon: { doc: 'An emoji by name', snippet: 'icon[${1:rocket}]' },
+  fa: { doc: 'A Font Awesome icon (fontawesome plugin): a name, or regular or brands and a name', snippet: 'fa[${1:rocket}]' },
+  qr: { doc: 'A QR code (qrcode plugin)', snippet: 'qr[${1:https://example.com}]' },
 };
 
 const tableOptions = { title: [], search: ['false'], sort: ['false'], where: [], columns: [], group: aggregates, subtotal: [], total: [], format: ['$0,0', '0.0%'], highlight: [], sheet: [] };
@@ -136,6 +138,7 @@ const fences = {
   excel: { doc: 'A table from cells pasted from Excel, or an .xlsx file', options: { ...tableOptions, src: [], delimiter: [] } },
   openapi: { doc: 'API docs from an OpenAPI spec', options: { title: [] } },
   mermaid: { doc: 'A diagram', options: { title: [] } },
+  qr: { doc: 'A QR code of a longer text (qrcode plugin)', options: { title: [] } },
   math: { doc: 'A displayed formula (LaTeX)', options: {} },
 };
 const codeLanguages = ['js', 'ts', 'json', 'yaml', 'html', 'css', 'go', 'python', 'java', 'php', 'rust', 'sql', 'bash'];
