@@ -77,6 +77,7 @@ function attributesAt(spec, attrs, cssVars) {
   const items = (spec.words || []).filter((w) => !attrs.split(/\s+/).includes(w)).map((w) => item(w, 'enum'));
   for (const o of Object.keys(options)) if (!used.has(o)) items.push(item(o, 'property', 'option', o + ':'));
   if (spec.id !== false && !used.has('id')) items.push(item('id', 'property', 'Element id for custom.css, e.g. id:promo', 'id:'));
+  if (spec.id !== false && !used.has('class')) items.push(item('class', 'property', 'Classes for custom.css, e.g. class:quiet', 'class:'));
   for (const p of cat.properties) if (!used.has(p)) items.push(item(p, 'property', 'CSS property', p + ':'));
   return { word, items };
 }

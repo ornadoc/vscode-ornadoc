@@ -120,10 +120,11 @@ test('template logic after {{ closes once, whether or not the editor added }}', 
   assert.strictEqual(closed.insert, 'if ${1:.name}}}\n$0\n{{ end');
 });
 
-test('id is offered on blocks and fences, not on inline elements', () => {
-  has(at('::: card '), 'id');
-  has(at('```csv '), 'id');
-  lacks(at('A :badge[x]{'), 'id');
+test('id and class are offered on blocks and fences, not on inline elements', () => {
+  has(at('::: card '), 'id', 'class');
+  has(at('```csv '), 'id', 'class');
+  lacks(at('A :badge[x]{'), 'id', 'class');
+  lacks(at('::: card class:a '), 'class');
 });
 
 test('animation properties and their values, on blocks and inline', () => {

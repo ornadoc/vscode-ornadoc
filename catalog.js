@@ -145,6 +145,6 @@ const fences = {
   qr: { doc: 'A QR code of a longer text (qrcode plugin)', options: { title: [] } },
   math: { doc: 'A displayed formula (LaTeX)', options: {} },
 };
-const codeLanguages = ['js', 'ts', 'json', 'yaml', 'html', 'css', 'go', 'python', 'java', 'php', 'rust', 'sql', 'bash'];
+const codeLanguages = ['orna', 'md', 'js', 'ts', 'json', 'yaml', 'html', 'css', 'go', 'python', 'java', 'php', 'rust', 'sql', 'bash'];
 
 module.exports = { frontMatter, themeKeys, pdfKeys, properties, propertyValues, colorProps, themeVars, blocks, inlines, fences, codeLanguages };
