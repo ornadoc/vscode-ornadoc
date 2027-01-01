@@ -69,7 +69,7 @@ function attributesAt(spec, attrs, cssVars) {
   if (value) {
     const [, key, , partial] = value;
     if (options[key]) return { word: partial, items: valuesFor(options[key], false, cssVars) };
-    if (!cat.properties.includes(key)) return null;
+    if (!(spec.properties || cat.properties).includes(key)) return null;
     return { word: partial, items: valuesFor(cat.propertyValues[key], cat.colorProps.includes(key), cssVars) };
   }
   const word = /([\w-]*)$/.exec(attrs)[1];
@@ -78,7 +78,7 @@ function attributesAt(spec, attrs, cssVars) {
   for (const o of Object.keys(options)) if (!used.has(o)) items.push(item(o, 'property', 'option', o + ':'));
   if (spec.id !== false && !used.has('id')) items.push(item('id', 'property', 'Element id for custom.css, e.g. id:promo', 'id:'));
   if (spec.id !== false && !used.has('class')) items.push(item('class', 'property', 'Classes for custom.css, e.g. class:quiet', 'class:'));
-  for (const p of cat.properties) if (!used.has(p)) items.push(item(p, 'property', 'CSS property', p + ':'));
+  for (const p of spec.properties || cat.properties) if (!used.has(p)) items.push(item(p, 'property', 'CSS property', p + ':'));
   return { word, items };
 }
 
@@ -112,7 +112,8 @@ function completionsAt(text, line, character, opts = {}) {
       return { word: fence[1], items };
     }
     const spec = cat.fences[fence[1]];
-    return spec ? attributesAt({ options: spec.options }, fence[3], cssVars) : null;
+    if (spec) return attributesAt({ options: spec.options }, fence[3], cssVars);
+    return fence[1] ? attributesAt({ properties: [] }, fence[3], cssVars) : null; // code takes only id and class
   }
   if (inFence) return null;
 

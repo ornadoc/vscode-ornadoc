@@ -123,6 +123,9 @@ test('template logic after {{ closes once, whether or not the editor added }}', 
 test('id and class are offered on blocks and fences, not on inline elements', () => {
   has(at('::: card '), 'id', 'class');
   has(at('```csv '), 'id', 'class');
+  assert.deepStrictEqual(at('```js '), ['id', 'class'], 'code takes no other options');
+  assert.deepStrictEqual(at('```js id:x '), ['class']);
+  assert.deepStrictEqual(at('```js color:'), []);
   lacks(at('A :badge[x]{'), 'id', 'class');
   lacks(at('::: card class:a '), 'class');
 });
