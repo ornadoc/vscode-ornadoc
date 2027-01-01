@@ -1,6 +1,6 @@
 # Publishes the extension to the VS Code Marketplace when a version tag (v1.2.3) is pushed,
 # and attaches the .vsix to a GitHub release. The tag must match "version" in package.json.
-# Needs the repository secret VSCE_PAT: an Azure DevOps token with the Marketplace "Manage" scope.
+# No token is stored: the publisher has a Trusted Publishing policy for this repository and this file name.
 name: Release
 
 on:
@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the GitHub release
+      id-token: write # sign in to the Marketplace
     steps:
       - uses: actions/checkout@v5
         with:
@@ -47,13 +48,12 @@ jobs:
       - name: Package
         env:
           VSIX: ${{ steps.version.outputs.vsix }}
-        run: npx --yes @vscode/vsce@3 package --out "$VSIX"
+        run: npx --yes @vscode/vsce@4 package --out "$VSIX"
 
       - name: Publish to the VS Code Marketplace
         env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
           VSIX: ${{ steps.version.outputs.vsix }}
-        run: npx --yes @vscode/vsce@3 publish --packagePath "$VSIX"
+        run: npx --yes @vscode/vsce@4 publish --oidc --packagePath "$VSIX"
 
       - name: Create the GitHub release
         env:
